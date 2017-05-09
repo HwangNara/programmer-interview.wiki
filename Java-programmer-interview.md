@@ -213,7 +213,7 @@
   * 실행계획(plan): 쿼리가 동작하는 순서. 튜닝 위해 사용
     * 과정: Parse → Execute → Fetch
   * 힌트(hint): 특정 조건을 사용(메모리 사용량, 인덱스 사용유무 등)
-  * 파티션*partition): 디비나 테이블을 일정 규칙으로 나누어서 관리.
+  * 파티션(partition): 디비나 테이블을 일정 규칙으로 나누어서 관리.
   * Subquery (Inline View)
   * DB 확장 방법
     * Replication, Query Off Loading: Master(CDU)와 Slave(R)로 구성
