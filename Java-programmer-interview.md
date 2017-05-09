@@ -9,54 +9,59 @@
     * String.join(“_”, strings);
   * Java 5,6,7별 추가된 기능들
     * Generics, G1 GC, try-with-resources, String Switch ...
-*JVM
-GC 과정
-Young(Eden, Survivor1, Survivor2): 새로 생성된 객체들 존재
-Old: 생성된 지 오래된 객체들 존재 (mark-sweep-compactaction)
-Permanent: class, method code 등 저장
-GC 방식
-Serial: 적은 메모리, 적은 CPU 코어 수
-Parallel: Serial과 같지만 여러 개의 처리 쓰레드
-Parallel Old: mark-summary-compaction
-CMS(Concurrent Mark & Sweep)
-Initial mark: 클래스 로더에서 가까운 살아있는 객체 검사
-Concurrent mark: 방금 산 객체의 참조객체 검사
-Remark: 전단계에서 추가되거나 끊긴 객체 검사
-Concurrent Sweep: 쓰레기 정리
-G1(Garbage First)
-자바 쓰레드 로컬
-개념: 쓰레드 영역에 변수를 설정할 수 있기 때문에, 특정 쓰레드가 실행하는 모든 코드에서 그 쓰레드에 설정된 변수 값을 사용할 수 있게 된다.
+* JVM
+  * GC 과정
+    * Young(Eden, Survivor1, Survivor2): 새로 생성된 객체들 존재
+    * Old: 생성된 지 오래된 객체들 존재 (mark-sweep-compactaction)
+    * Permanent: class, method code 등 저장
+  * GC 방식
+    * Serial: 적은 메모리, 적은 CPU 코어 수
+    * Parallel: Serial과 같지만 여러 개의 처리 쓰레드
+    * Parallel Old: mark-summary-compaction
+    * CMS(Concurrent Mark & Sweep)
+      * Initial mark: 클래스 로더에서 가까운 살아있는 객체 검사
+      * Concurrent mark: 방금 산 객체의 참조객체 검사
+      * Remark: 전단계에서 추가되거나 끊긴 객체 검사
+      * Concurrent Sweep: 쓰레기 정리
+    * G1(Garbage First)
+* ThreadLocal
+  * 개념: 쓰레드 영역에 변수를 설정할 수 있기 때문에, 특정 쓰레드가 실행하는 모든 코드에서 그 쓰레드에 설정된 변수 값을 사용할 수 있게 된다.
+  * 예시
+````java
 ThreadLocal<UserInfo> local = new ThreadLocal<UserInfo>();
 local.set(currentUser);
 UserInfo userInfo = local.get();
-용도
-사용자 인증정보 전파 - Spring Security에서는 ThreadLocal을 이용해서 사용자 인증 정보를 전파한다.
-트랜잭션 컨텍스트 전파 - 트랜잭션 매니저는 트랜잭션 컨텍스트를 전파하는 데 ThreadLocal을 사용한다.
-쓰레드에 안전해야 하는 데이터 보관
-Dump
-Thread
-kill -3(QUIT) PID: Thread Dump 획득
-jstack PID
-Heap
-jmap -dump:format=b,file=<fileName> <PID>
-기타 
-NIO(NonBloking Input-Output)
-
-# Framework: Netty(an asynchronous event-driven network application framework)
-Reflection
-리플렉션이란 객체를 통해 클래스의 정보를 분석해 내는 프로그램 기법
-메소드 실행, 객체 생성, 필드 값 변경 등이 가능
+````
+  * 용도
+    * 사용자 인증정보 전파 - Spring Security에서는 ThreadLocal을 이용해서 사용자 인증 정보를 전파한다.
+    * 트랜잭션 컨텍스트 전파 - 트랜잭션 매니저는 트랜잭션 컨텍스트를 전파하는 데 ThreadLocal을 사용한다.
+    * 쓰레드 안전해야 하는 데이터 보관
+* Dump
+  * Thread
+    * kill -3(QUIT) PID: Thread Dump 획득
+    * jstack PID
+  * Heap
+    * jmap -dump:format=b,file=<fileName> <PID>
+* 기타 
+  * NIO(NonBloking Input-Output)
+    * Framework: Netty(an asynchronous event-driven network application framework)
+  * Reflection
+    * 리플렉션이란 객체를 통해 클래스의 정보를 분석해 내는 프로그램 기법
+    * 메소드 실행, 객체 생성, 필드 값 변경 등이 가능
+    * 예시
+```` Java
 Class c = Class.forName("클래스이름");
 Method[] m = c.getMethods()
 Field[] f = c.getFields();
 Constructor[] cs = c.getConstructors();
 Class[] inter = c.getInterfaces();
 Class superClass = c.getSuperclass();
-멀티 서버 환경에서 세션 공유
-파일로 공유
-DB로 공유
-Daemon 사용
-Thread
+````
+  * 멀티 서버 환경에서 세션 공유 방법
+    * 파일로 공유
+    * DB로 공유
+    * Daemon 사용
+* Thread
 Thread pool
 갑작스런 병렬작업의 극대화로 인한 스레드 증폭을 막기 위해 사용
 작업 처리에 사용되는 스레드를 제한된 개수만큼 정해 놓고 작업 큐(Queue)에 들어오는 작업들을 하나씩 스레드가 맡아 처리
@@ -70,7 +75,8 @@ Daemon thread
 Runnable & Callable
 Runnable: 작업 처리 후 결과값 없음
 Callable: 작업 처리 후 결과값 있음
-Framework
+
+# Framework
 스프링
 DI/IoC
 AOP
@@ -206,4 +212,3 @@ Replication, Query Off Loading: Master(CDU)와 Slave(R)로 구성
 방식
 수평적: 종류별(ex. Korea, US, ..., China)
 수직적: 범위별(ex. 10대, 20대, ..., 80대)
-
